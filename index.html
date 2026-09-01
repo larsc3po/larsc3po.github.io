@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorado Multicraft - Digital Fabrication Studio</title>
+    <title>Colorado Multicraft - Custom Woodworking & Laser Engraving</title>
     <style>
         * {
             margin: 0;
@@ -12,395 +12,592 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0a0a0a;
-            color: #ffffff;
-            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
         }
 
-        .nav {
-            position: fixed;
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
             top: 0;
-            width: 100%;
-            padding: 1.5rem 4rem;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
         }
 
-        .nav-links {
+        nav ul {
             display: flex;
-            gap: 2rem;
             list-style: none;
+            gap: 2rem;
         }
 
-        .nav-links a {
-            color: #ffffff;
+        nav a {
+            color: white;
             text-decoration: none;
-            font-weight: 500;
             transition: color 0.3s;
+            font-size: 0.95rem;
         }
 
-        .nav-links a:hover {
-            color: #ef4444;
+        nav a:hover {
+            color: #f39c12;
         }
 
+        /* Hero Section */
         .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 6rem 2rem;
             text-align: center;
-            position: relative;
-            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.1) 0%, transparent 50%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        .circuit-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.15;
-            z-index: 0;
-        }
-
-        .circuit-line {
-            position: absolute;
-            background: linear-gradient(90deg, transparent, #ef4444, transparent);
-            animation: circuit-flow 3s linear infinite;
-        }
-
-        .circuit-node {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background: #ef4444;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #ef4444;
-        }
-
-        .circuit-pad {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #ef4444;
-            background: rgba(239, 68, 68, 0.1);
-            border-radius: 2px;
-        }
-
-        @keyframes circuit-flow {
-            0% { opacity: 0.3; }
-            50% { opacity: 0.8; }
-            100% { opacity: 0.3; }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            padding: 2rem;
-        }
-
-        h1 {
-            font-size: 4.5rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #f87171 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.8s ease;
         }
 
         .hero p {
             font-size: 1.3rem;
-            color: #a0a0a0;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 0.8s ease;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            background: #f39c12;
             color: white;
+            padding: 0.9rem 2.5rem;
             text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            border: 2px solid #f39c12;
+            cursor: pointer;
         }
 
         .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(239, 68, 68, 0.4);
+            background: #e67e22;
+            border-color: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
         }
 
-        .services {
-            padding: 6rem 4rem;
-            background: #0f0f0f;
+        .cta-button-secondary {
+            background: transparent;
+            color: #f39c12;
+            border: 2px solid #f39c12;
+            margin-left: 1rem;
+        }
+
+        .cta-button-secondary:hover {
+            background: #f39c12;
+            color: white;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            font-size: 3rem;
-            margin-bottom: 4rem;
-            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 1rem;
         }
 
-        .service-grid {
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #f39c12;
+        }
+
+        /* Services Section */
+        .services {
+            background: white;
+        }
+
+        .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
         }
 
         .service-card {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(220, 38, 38, 0.05) 100%);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s, border-color 0.3s;
-            cursor: pointer;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #eee;
         }
 
         .service-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(239, 68, 68, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #f39c12;
         }
 
         .service-icon {
             font-size: 3rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .service-card h3 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             margin-bottom: 1rem;
-            color: #ef4444;
+            color: #2c3e50;
         }
 
         .service-card p {
-            color: #a0a0a0;
-            line-height: 1.6;
+            color: #666;
+            line-height: 1.8;
         }
 
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        /* Gallery Section */
         .gallery {
-            padding: 6rem 4rem;
-            background: #0a0a0a;
+            background: #f9f9f9;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
         }
 
         .gallery-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
-            border-radius: 15px;
+            background: white;
+            border-radius: 8px;
             overflow: hidden;
-            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
             cursor: pointer;
-            transition: transform 0.3s;
         }
 
         .gallery-item:hover {
-            transform: scale(1.05);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         }
 
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 40%;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        .gallery-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
         }
 
-        footer {
-            padding: 3rem 4rem;
-            background: #0f0f0f;
+        .gallery-text {
+            padding: 1.5rem;
+        }
+
+        .gallery-text h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .gallery-text p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
             text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
         }
 
-        footer p {
-            color: #666;
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
         }
 
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            color: #ecf0f1;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #f39c12;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-section a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #f39c12;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: #f39c12;
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            .nav {
-                padding: 1rem 2rem;
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
             }
 
-            h1 {
-                font-size: 2.5rem;
+            .hero h1 {
+                font-size: 2.2rem;
             }
 
             .hero p {
                 font-size: 1rem;
             }
 
-            .services, .gallery {
-                padding: 4rem 2rem;
-            }
-
             .section-title {
                 font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button-secondary {
+                display: block;
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
     </style>
 </head>
 <body>
-    <nav class="nav">
-        <div class="logo">Colorado Multicraft</div>
-        <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo"><img src="logo.gif" alt="Colorado Multicraft Logo" style="height: 40px; width: auto;"></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section class="hero">
-        <div class="circuit-bg">
-            <!-- Horizontal lines -->
-            <div class="circuit-line" style="width: 30%; height: 2px; top: 15%; left: 10%;"></div>
-            <div class="circuit-line" style="width: 25%; height: 2px; top: 25%; left: 60%;"></div>
-            <div class="circuit-line" style="width: 35%; height: 2px; top: 35%; left: 20%;"></div>
-            <div class="circuit-line" style="width: 20%; height: 2px; top: 45%; left: 70%;"></div>
-            <div class="circuit-line" style="width: 40%; height: 2px; top: 55%; left: 15%;"></div>
-            <div class="circuit-line" style="width: 30%; height: 2px; top: 65%; left: 50%;"></div>
-            <div class="circuit-line" style="width: 25%; height: 2px; top: 75%; left: 25%;"></div>
-            <div class="circuit-line" style="width: 35%; height: 2px; top: 85%; left: 55%;"></div>
-            
-            <!-- Vertical lines -->
-            <div class="circuit-line" style="width: 2px; height: 25%; top: 20%; left: 15%;"></div>
-            <div class="circuit-line" style="width: 2px; height: 30%; top: 30%; left: 40%;"></div>
-            <div class="circuit-line" style="width: 2px; height: 20%; top: 40%; left: 65%;"></div>
-            <div class="circuit-line" style="width: 2px; height: 35%; top: 15%; left: 85%;"></div>
-            <div class="circuit-line" style="width: 2px; height: 25%; top: 55%; left: 30%;"></div>
-            <div class="circuit-line" style="width: 2px; height: 30%; top: 50%; left: 75%;"></div>
-            
-            <!-- Circuit nodes -->
-            <div class="circuit-node" style="top: 15%; left: 15%;"></div>
-            <div class="circuit-node" style="top: 25%; left: 60%;"></div>
-            <div class="circuit-node" style="top: 35%; left: 40%;"></div>
-            <div class="circuit-node" style="top: 45%; left: 70%;"></div>
-            <div class="circuit-node" style="top: 55%; left: 30%;"></div>
-            <div class="circuit-node" style="top: 65%; left: 50%;"></div>
-            <div class="circuit-node" style="top: 75%; left: 25%;"></div>
-            <div class="circuit-node" style="top: 85%; left: 75%;"></div>
-            
-            <!-- Circuit pads -->
-            <div class="circuit-pad" style="top: 20%; left: 25%;"></div>
-            <div class="circuit-pad" style="top: 30%; left: 70%;"></div>
-            <div class="circuit-pad" style="top: 50%; left: 45%;"></div>
-            <div class="circuit-pad" style="top: 60%; left: 80%;"></div>
-            <div class="circuit-pad" style="top: 70%; left: 35%;"></div>
-        </div>
-        <div class="hero-content">
-            <h1>Digital Fabrication<br>Meets Craftsmanship</h1>
-            <p>Precision CNC machining, laser engraving, 3D printing, and electronics design—all under one roof</p>
-            <a href="#services" class="cta-button">Explore Our Work</a>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Custom Woodworking & Laser Engraving</h1>
+        <p>Handcrafted personalized pieces created with precision and passion. From custom valet trays to unique home décor, we bring your vision to life.</p>
+        <div>
+            <a href="https://www.etsy.com/shop/ColoradoMulticraft" class="cta-button" target="_blank">Shop on Etsy</a>
+            <a href="#contact" class="cta-button cta-button-secondary">Get in Touch</a>
         </div>
     </section>
 
-    <section id="services" class="services">
-        <h2 class="section-title">What We Create</h2>
-        <div class="service-grid">
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
             <div class="service-card">
-                <div class="service-icon">🔨</div>
-                <h3>CNC Woodworking</h3>
-                <p>Precision-machined wood components with intricate detail. From furniture to custom signage, our CNC routers bring your designs to life with micron-level accuracy.</p>
+                <div class="service-icon">🪵</div>
+                <h3>Custom Woodworking</h3>
+                <p>Precision-crafted wooden pieces tailored to your specifications. From valet trays to boot jacks, each item is made with quality craftsmanship.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon">⚡</div>
+                <div class="service-icon">✨</div>
                 <h3>Laser Engraving</h3>
-                <p>High-powered laser systems for cutting and engraving on wood, acrylic, leather, and more. Perfect for personalization, prototyping, and production runs.</p>
+                <p>Personalize your gifts with detailed laser engraving. Add names, dates, or custom designs to create truly unique items.</p>
             </div>
             <div class="service-card">
-                <div class="service-icon">🖨️</div>
-                <h3>3D Printing</h3>
-                <p>Additive manufacturing for rapid prototyping and production. From PLA to advanced resins, we print complex geometries that traditional methods can't achieve.</p>
+                <div class="service-icon">⚙️</div>
+                <h3>CNC Services</h3>
+                <p>Advanced CNC machining for complex designs and multi-layer pieces. Perfect for intricate patterns and professional finishes.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎁</div>
+                <h3>Custom Orders</h3>
+                <p>Have a unique idea? We specialize in custom orders. Reach out with your vision and we'll create something special just for you.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏆</div>
+                <h3>Quality Craftsmanship</h3>
+                <p>7 years of experience and 4.8+ star ratings from hundreds of happy customers. We stand behind our work.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌟</div>
+                <h3>Customer Focused</h3>
+                <p>Committed to quality, customer happiness, and bringing our craft to customers nationwide with personalized service.</p>
             </div>
         </div>
     </section>
 
-    <section id="gallery" class="gallery">
-        <h2 class="section-title">Recent Projects</h2>
-        <p style="text-align: center; color: #a0a0a0; margin-bottom: 3rem; font-size: 1.2rem;">
-            Follow us on Instagram 
-            <a href="https://instagram.com/colorado_multicraft" target="_blank" rel="noopener noreferrer" style="color: #ef4444; text-decoration: none; font-weight: 600; transition: color 0.3s;">@colorado_multicraft</a>
-        </p>
-        <div class="gallery-grid">
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
-            <div class="gallery-item" onclick="window.open('https://instagram.com/colorado_multicraft', '_blank')"></div>
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Colorado Multicraft</h2>
+                <p>Colorado Multicraft was founded on a passion for craftsmanship and a commitment to creating unique, personalized pieces that bring joy to our customers.</p>
+                <p>We combine traditional woodworking techniques with modern technology—laser engraving and CNC machining—to create one-of-a-kind pieces. Every item is made with attention to detail and a focus on quality.</p>
+                <p>Whether you're looking for a personalized gift, custom home décor, or a special piece for yourself, we're here to help bring your vision to life.</p>
+            </div>
+            <div class="about-image">
+                🎨
+            </div>
         </div>
     </section>
 
-    <footer id="contact">
-        <p>&copy; 2026 Colorado Multicraft. Crafting the future, one layer at a time.</p>
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🏆</div>
+                <div class="gallery-text">
+                    <h4>Custom Valet Trays</h4>
+                    <p>Personalized hardwood message trays for organization and gifting</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🐔</div>
+                <div class="gallery-text">
+                    <h4>Decorative Signs</h4>
+                    <p>Multi-layer engraved signs with unique designs and themes</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🍴</div>
+                <div class="gallery-text">
+                    <h4>Spoon Rests</h4>
+                    <p>Functional and beautiful custom kitchen accessories</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">👢</div>
+                <div class="gallery-text">
+                    <h4>Boot Jacks</h4>
+                    <p>Western-themed carved hardwood boot removal tools</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🛠️</div>
+                <div class="gallery-text">
+                    <h4>Custom Projects</h4>
+                    <p>Unique creations for your specific needs and ideas</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">✨</div>
+                <div class="gallery-text">
+                    <h4>Laser Designs</h4>
+                    <p>Intricate engraving and multi-layer laser work</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Ready to Create Something Special?</h2>
+        <p>Visit our Etsy shop to browse our collection, or reach out to discuss your custom project ideas.</p>
+        <div>
+            <a href="https://www.etsy.com/shop/ColoradoMulticraft" class="cta-button" target="_blank">Shop Now on Etsy</a>
+            <a href="https://www.instagram.com/colorado_multicraft" class="cta-button cta-button-secondary" target="_blank">Follow on Instagram</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Colorado Multicraft</h4>
+                <p>Custom woodworking, laser engraving, and CNC services created with quality craftsmanship.</p>
+                <div class="social-links">
+                    <a href="https://www.etsy.com/shop/ColoradoMulticraft" target="_blank" title="Etsy">Ⓔ</a>
+                    <a href="https://www.instagram.com/colorado_multicraft" target="_blank" title="Instagram">📷</a>
+                    <a href="https://www.coloradomulticraft.com" target="_blank" title="Website">🌐</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Shop With Us</h4>
+                <ul>
+                    <li><a href="https://www.etsy.com/shop/ColoradoMulticraft" target="_blank">Etsy Store</a></li>
+                    <li><a href="https://www.coloradomulticraft.com" target="_blank">Main Website</a></li>
+                    <li><a href="https://www.instagram.com/colorado_multicraft" target="_blank">Instagram</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Get Started</h4>
+                <p>Ready for a custom project?</p>
+                <p>Reach out via Etsy for custom orders and inquiries.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Colorado Multicraft. All rights reserved.</p>
+        </div>
     </footer>
-
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Add hover effect to service cards
-        const cards = document.querySelectorAll('.service-card');
-        cards.forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.background = 'linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%)';
-            });
-            card.addEventListener('mouseleave', function() {
-                this.style.background = 'linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(220, 38, 38, 0.05) 100%)';
-            });
-        });
-    </script>
 </body>
 </html>
